@@ -17,7 +17,7 @@ El código fuente se entrega aparte (`gestio-pro-v2.zip`).
 5. Abrí esa dirección en el celu y en la compu. Para instalarla como app: tocá **Instalar la app** (Android / Chrome) o, en iPhone, Safari → Compartir → **Agregar a inicio**.
 
 ### Actualizar la app a una versión nueva
-Volvé a **Add file → Upload files** y arrastrá los archivos nuevos: los que se llaman igual se reemplazan. Como los nombres de los archivos no cambian entre versiones, no quedan archivos viejos sueltos. En un minuto la app avisa "Hay una versión nueva" en los dispositivos.
+Volvé a **Add file → Upload files** y arrastrá los 13 archivos nuevos: los que se llaman igual se reemplazan (subí siempre `index.html` y `sw.js` juntos). No hace falta desinstalar ni reinstalar nada, y los datos no se tocan. En uno o dos minutos la app avisa "Hay una versión nueva" con un botón **Actualizar**. La versión que tenés se ve tocando el indicador de guardado, arriba a la derecha.
 
 ---
 
@@ -32,6 +32,8 @@ Todo se hace desde la app misma: **Ajustes → Cuenta, nube e instalación**. Ah
 5. **Crear la base y publicar las reglas**: Firestore Database → Crear base de datos → modo producción → pestaña Reglas → pegar las reglas que muestra la app (también están en `firestore.rules` dentro del código fuente) → Publicar.
 
 Al entrar por primera vez con la cuenta, la app ofrece subir lo que ya tenías cargado sin cuenta.
+El indicador de arriba a la derecha muestra si lo último que cargaste ya llegó a la cuenta; si no llega, la app dice qué paso falta.
+Para tener una copia propia de todo: **Ajustes → Respaldo** (Excel completo o .json).
 El plan gratuito de Firebase (Spark) alcanza de sobra y no pide tarjeta.
 
 ---
@@ -46,5 +48,7 @@ npm run dev      # abre en http://localhost:3000
 npm run lint     # chequea los tipos (TypeScript)
 npm run build    # genera la carpeta dist/ (lo que se sube a GitHub)
 ```
+
+Pruebas automáticas (necesitan Playwright con Chromium): `npx vite build && npx vite build --config test/vite.mock.config.ts && node test/run.mjs`.
 
 Hecho con React 19, TypeScript, Tailwind v4, Vite y Firebase (Auth con Google + Firestore). `CAMBIOS.md` tiene el historial de cambios.

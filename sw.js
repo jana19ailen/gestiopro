@@ -1,5 +1,5 @@
-/* GestioPro service worker · versión 20261128010655 */
-const VERSION = 'gestiopro-20261128010655';
+/* GestioPro service worker · versión 20261130030120 */
+const VERSION = 'gestiopro-20261130030120';
 const PRECACHE = ["./Montserrat-Bold.ttf","./Montserrat-Regular.ttf","./apple-touch-icon.png","./favicon-64.png","./icon-192.png","./icon-512-maskable.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
@@ -29,7 +29,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(isNavigation ? './index.html' : req).then((cached) => {
       const fetchPromise = fetch(req).then((res) => {
-        if (res && res.ok && !isNavigation) caches.open(VERSION).then((c) => c.put(req, res.clone())).catch(() => {});
+        // También refresca la copia de la página: así la próxima vez que se abre ya es la última versión subida.
+        if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(isNavigation ? './index.html' : req, copy)).catch(() => {}); }
         return res;
       }).catch(() => cached);
       return cached || fetchPromise;
