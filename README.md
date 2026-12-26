@@ -49,6 +49,15 @@ npm run lint     # chequea los tipos (TypeScript)
 npm run build    # genera la carpeta dist/ (lo que se sube a GitHub)
 ```
 
-Pruebas automáticas (necesitan Playwright con Chromium): `npx vite build && npx vite build --config test/vite.mock.config.ts && node test/run.mjs`.
+Pruebas automáticas:
+
+```
+node test/logic.test.mjs                 # las cuentas (unidades, costos, papel, copias guardadas), sin navegador
+npx vite build && npx vite build --config test/vite.mock.config.ts
+node test/run.mjs                        # la app en un navegador real: sin cuenta, con el guardado lleno y con cuenta simulada
+node test/update.mjs versión-publicada.zip   # actualizar desde la versión publicada, en pantalla de celu
+```
+
+`run.mjs` y `update.mjs` necesitan Playwright con Chromium.
 
 Hecho con React 19, TypeScript, Tailwind v4, Vite y Firebase (Auth con Google + Firestore). `CAMBIOS.md` tiene el historial de cambios.

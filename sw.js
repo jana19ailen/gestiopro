@@ -1,5 +1,5 @@
-/* GestioPro service worker · versión 20261202213139 */
-const VERSION = 'gestiopro-20261202213139';
+/* GestioPro service worker · versión 20261224022401 */
+const VERSION = 'gestiopro-20261224022401';
 const PRECACHE = ["./Montserrat-Bold.ttf","./Montserrat-Regular.ttf","./apple-touch-icon.png","./favicon-64.png","./icon-192.png","./icon-512-maskable.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
